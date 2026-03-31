@@ -957,6 +957,25 @@ header h1 {
         -webkit-overflow-scrolling: touch;
     }
     
+    /* Mobile-friendly flights */
+    .view-mode .flight-item .item-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 15px;
+    }
+    
+    .view-mode .flight-item .item-field:nth-child(5),
+    .view-mode .flight-item .item-field:nth-child(6),
+    .view-mode .flight-item .item-field:nth-child(7),
+    .view-mode .flight-item .item-field:nth-child(8) {
+        grid-row: auto;
+    }
+    
+    .flight-item .item-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
     .packing-table-header,
     .packing-table-row,
     .todo-table-header,

@@ -583,11 +583,12 @@ function renderFoodList() {
         1: { bg: 'linear-gradient(135deg, #f39c12 0%, #e67e22 100%)', border: '#f39c12' },
         2: { bg: 'linear-gradient(135deg, #27ae60 0%, #229954 100%)', border: '#27ae60' },
         3: { bg: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)', border: '#3498db' },
-        4: { bg: 'linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%)', border: '#9b59b6' }
+        4: { bg: 'linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%)', border: '#9b59b6' },
+        5: { bg: 'linear-gradient(135deg, #e91e63 0%, #c2185b 100%)', border: '#e91e63' }
     };
     
     container.innerHTML = tripData.foodList.map((category, index) => {
-        const colors = categoryColors[index % 5];
+        const colors = categoryColors[index % 6];
         return `
         <div class="packing-category" style="border-left-color: ${colors.border};">
             <div class="category-header" style="background: ${colors.bg}; color: white;">
@@ -601,11 +602,6 @@ function renderFoodList() {
             <div class="food-items-grid">
                 ${category.items.map(item => `
                     <div class="food-card">
-                        ${item.imageUrl ? `
-                            <div class="food-card-image">
-                                <img src="${item.imageUrl}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
-                            </div>
-                        ` : ''}
                         <div class="food-card-content">
                             <h4 class="food-card-title">${item.name}</h4>
                             <p class="food-card-description">${item.description || ''}</p>
@@ -1091,56 +1087,96 @@ function initializeSampleData() {
             { id: Date.now() + 1, category: 'Accommodation', description: 'Hotels (10 nights)', amount: 800, split: 'per person' }
         ];
         
-        // Initialize Thai food recommendations with images
+        // Initialize Thai food recommendations (NO images)
         tripData.foodList = [
             {
                 id: Date.now(),
                 category: '🍜 Street Food Classics',
                 items: [
-                    { id: Date.now(), name: 'Pad Thai', description: 'Stir-fried rice noodles with shrimp/chicken, peanuts & lime', imageUrl: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=800&q=80', tried: false },
-                    { id: Date.now() + 1, name: 'Som Tam', description: 'Spicy green papaya salad - absolutely essential!', imageUrl: 'https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=800&q=80', tried: false },
-                    { id: Date.now() + 2, name: 'Mango Sticky Rice', description: 'Sweet sticky rice with fresh mango & coconut cream', imageUrl: 'https://images.unsplash.com/photo-1596040033229-a0b3b83027a1?w=800&q=80', tried: false },
-                    { id: Date.now() + 3, name: 'Satay', description: 'Grilled meat skewers with peanut sauce', imageUrl: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&q=80', tried: false }
+                    { id: Date.now(), name: 'Pad Thai', description: 'Stir-fried rice noodles with shrimp/chicken, peanuts & lime - the most iconic Thai dish!', tried: false },
+                    { id: Date.now() + 1, name: 'Som Tam (Papaya Salad)', description: 'Spicy green papaya salad with lime, fish sauce, peanuts & dried shrimp - absolutely essential!', tried: false },
+                    { id: Date.now() + 2, name: 'Satay', description: 'Grilled meat skewers (chicken, pork, beef) with peanut sauce and cucumber relish', tried: false },
+                    { id: Date.now() + 3, name: 'Khao Man Gai', description: 'Hainanese chicken rice - tender poached chicken over fragrant rice with ginger sauce', tried: false },
+                    { id: Date.now() + 4, name: 'Moo Ping', description: 'Grilled pork skewers marinated in garlic, coriander & palm sugar', tried: false },
+                    { id: Date.now() + 5, name: 'Kai Jeow', description: 'Thai omelet - fluffy fried egg often served over rice with chili sauce', tried: false },
+                    { id: Date.now() + 6, name: 'Grilled Chicken (Gai Yang)', description: 'Marinated whole chicken grilled over charcoal - super flavorful!', tried: false }
                 ]
             },
             {
                 id: Date.now() + 100,
                 category: '🍛 Curries & Soups',
                 items: [
-                    { id: Date.now() + 10, name: 'Massaman Curry', description: 'Rich, mild curry with potatoes & peanuts', imageUrl: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&q=80', tried: false },
-                    { id: Date.now() + 11, name: 'Tom Yum Soup', description: 'Hot & sour soup with shrimp - iconic flavor!', imageUrl: 'https://images.unsplash.com/photo-1594698681877-dc5bf1d7f9d7?w=800&q=80', tried: false },
-                    { id: Date.now() + 12, name: 'Green Curry', description: 'Spicy green curry with coconut milk', imageUrl: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&q=80', tried: false },
-                    { id: Date.now() + 13, name: 'Tom Kha Gai', description: 'Coconut chicken soup with galangal', imageUrl: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?w=800&q=80', tried: false }
+                    { id: Date.now() + 10, name: 'Massaman Curry', description: 'Rich, mild curry with potatoes, peanuts & tender meat - influenced by Persian/Indian flavors', tried: false },
+                    { id: Date.now() + 11, name: 'Tom Yum Goong', description: 'Hot & sour soup with shrimp, lemongrass, galangal & lime leaves - iconic Thai flavor!', tried: false },
+                    { id: Date.now() + 12, name: 'Green Curry (Gaeng Keow Wan)', description: 'Spicy green curry with coconut milk, Thai eggplant & basil - can be VERY spicy!', tried: false },
+                    { id: Date.now() + 13, name: 'Tom Kha Gai', description: 'Coconut chicken soup with galangal - creamy, aromatic & comforting', tried: false },
+                    { id: Date.now() + 14, name: 'Red Curry (Gaeng Phet)', description: 'Medium-spicy curry with coconut milk - not as hot as green curry', tried: false },
+                    { id: Date.now() + 15, name: 'Panang Curry', description: 'Thick, sweet peanut curry - milder and creamier than other curries', tried: false },
+                    { id: Date.now() + 16, name: 'Yellow Curry (Gaeng Garee)', description: 'Mild turmeric-based curry with potatoes & onions - good for spice-averse folks', tried: false },
+                    { id: Date.now() + 17, name: 'Tom Yum Talay', description: 'Tom Yum with mixed seafood - shrimp, squid, mussels & fish', tried: false }
                 ]
             },
             {
                 id: Date.now() + 200,
                 category: '🍚 Rice & Noodle Dishes',
                 items: [
-                    { id: Date.now() + 20, name: 'Khao Pad', description: 'Thai fried rice with egg & vegetables', imageUrl: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80', tried: false },
-                    { id: Date.now() + 21, name: 'Pad See Ew', description: 'Wide noodles stir-fried with soy sauce', imageUrl: 'https://images.unsplash.com/photo-1600877925329-371c83ebe9be?w=800&q=80', tried: false },
-                    { id: Date.now() + 22, name: 'Pad Krapow', description: 'Basil stir-fry with minced meat over rice', imageUrl: 'https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?w=800&q=80', tried: false },
-                    { id: Date.now() + 23, name: 'Boat Noodles', description: 'Rich, aromatic noodle soup', imageUrl: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=800&q=80', tried: false }
+                    { id: Date.now() + 20, name: 'Khao Pad (Fried Rice)', description: 'Thai fried rice with egg, vegetables & your choice of protein', tried: false },
+                    { id: Date.now() + 21, name: 'Pad See Ew', description: 'Wide rice noodles stir-fried with soy sauce, Chinese broccoli & egg', tried: false },
+                    { id: Date.now() + 22, name: 'Pad Krapow Moo', description: 'Holy basil stir-fry with minced pork over rice with fried egg - a Thai comfort food', tried: false },
+                    { id: Date.now() + 23, name: 'Kuay Teow Reua (Boat Noodles)', description: 'Rich, dark broth noodle soup - traditionally served from boats', tried: false },
+                    { id: Date.now() + 24, name: 'Pad Woon Sen', description: 'Stir-fried glass noodles with vegetables, egg & protein', tried: false },
+                    { id: Date.now() + 25, name: 'Khao Soi', description: 'Northern Thai curry noodle soup with crispy noodles on top - Chiang Mai specialty', tried: false },
+                    { id: Date.now() + 26, name: 'Drunken Noodles (Pad Kee Mao)', description: 'Spicy stir-fried wide noodles with basil - called "drunken" because of bold flavors', tried: false },
+                    { id: Date.now() + 27, name: 'Khao Kha Moo', description: 'Braised pork leg over rice with boiled egg & mustard greens', tried: false },
+                    { id: Date.now() + 28, name: 'Ba Mee (Egg Noodles)', description: 'Chinese-style egg noodles in broth or stir-fried', tried: false }
                 ]
             },
             {
                 id: Date.now() + 300,
-                category: '🍹 Drinks & Beverages',
+                category: '🥟 Snacks & Appetizers',
                 items: [
-                    { id: Date.now() + 30, name: 'Thai Iced Tea', description: 'Sweet orange tea with condensed milk', imageUrl: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&q=80', tried: false },
-                    { id: Date.now() + 31, name: 'Fresh Coconut Water', description: 'Straight from the coconut!', imageUrl: 'https://images.unsplash.com/photo-1485963631004-f2f00b1d6606?w=800&q=80', tried: false },
-                    { id: Date.now() + 32, name: 'Singha Beer', description: 'Classic Thai lager', imageUrl: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?w=800&q=80', tried: false },
-                    { id: Date.now() + 33, name: 'Nam Manao', description: 'Thai lime juice - refreshing & tangy', imageUrl: 'https://images.unsplash.com/photo-1597306684026-06c549f7d0c0?w=800&q=80', tried: false }
+                    { id: Date.now() + 30, name: 'Spring Rolls', description: 'Fresh or fried rolls with veggies, sometimes shrimp - served with sweet chili sauce', tried: false },
+                    { id: Date.now() + 31, name: 'Thai Chicken Wings', description: 'Fried wings with sweet chili or fish sauce glaze', tried: false },
+                    { id: Date.now() + 32, name: 'Tod Mun Pla (Fish Cakes)', description: 'Spicy deep-fried fish patties with cucumber relish', tried: false },
+                    { id: Date.now() + 33, name: 'Larb (Meat Salad)', description: 'Spicy minced meat salad with herbs, lime & toasted rice - northeastern specialty', tried: false },
+                    { id: Date.now() + 34, name: 'Yam Woon Sen', description: 'Glass noodle salad with shrimp, pork & peanuts in spicy lime dressing', tried: false },
+                    { id: Date.now() + 35, name: 'Crispy Pork Belly', description: 'Deep-fried pork with incredibly crispy skin', tried: false },
+                    { id: Date.now() + 36, name: 'Coconut Shrimp', description: 'Shrimp coated in shredded coconut and fried', tried: false },
+                    { id: Date.now() + 37, name: 'Steamed Dumplings', description: 'Chinese-style dumplings with pork or shrimp filling', tried: false }
                 ]
             },
             {
                 id: Date.now() + 400,
-                category: '🥟 Snacks & Appetizers',
+                category: '🍹 Drinks & Beverages',
                 items: [
-                    { id: Date.now() + 40, name: 'Spring Rolls', description: 'Fresh or fried rolls with veggies', imageUrl: 'https://images.unsplash.com/photo-1620790572065-2bb826f5d00e?w=800&q=80', tried: false },
-                    { id: Date.now() + 41, name: 'Chicken Wings', description: 'Thai-style fried wings with sweet chili sauce', imageUrl: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=800&q=80', tried: false },
-                    { id: Date.now() + 42, name: 'Fish Cakes', description: 'Tod Mun Pla - spicy fish patties', imageUrl: 'https://images.unsplash.com/photo-1612927601601-6638404737ce?w=800&q=80', tried: false },
-                    { id: Date.now() + 43, name: 'Roti', description: 'Sweet or savory flatbread pancake', imageUrl: 'https://images.unsplash.com/photo-1575468130797-de92aa0d6ada?w=800&q=80', tried: false }
+                    { id: Date.now() + 40, name: 'Thai Iced Tea (Cha Yen)', description: 'Sweet orange tea with condensed milk - refreshing & iconic!', tried: false },
+                    { id: Date.now() + 41, name: 'Fresh Coconut Water', description: 'Straight from the coconut - super hydrating in the heat', tried: false },
+                    { id: Date.now() + 42, name: 'Singha Beer', description: 'Classic Thai lager - light & easy drinking', tried: false },
+                    { id: Date.now() + 43, name: 'Chang Beer', description: 'Popular Thai beer - slightly stronger than Singha', tried: false },
+                    { id: Date.now() + 44, name: 'Leo Beer', description: 'Affordable Thai lager - good value', tried: false },
+                    { id: Date.now() + 45, name: 'Nam Manao (Lime Juice)', description: 'Fresh lime juice with sugar & salt - tangy & refreshing', tried: false },
+                    { id: Date.now() + 46, name: 'Thai Iced Coffee', description: 'Strong coffee with sweetened condensed milk over ice', tried: false },
+                    { id: Date.now() + 47, name: 'Butterfly Pea Tea', description: 'Natural blue tea that changes color with lime - beautiful & refreshing', tried: false },
+                    { id: Date.now() + 48, name: 'Fresh Fruit Smoothies', description: 'Mango, papaya, watermelon - blended fresh!', tried: false },
+                    { id: Date.now() + 49, name: 'Sugarcane Juice', description: 'Freshly pressed sugarcane - sweet & energizing', tried: false }
+                ]
+            },
+            {
+                id: Date.now() + 500,
+                category: '🍰 Desserts & Sweets',
+                items: [
+                    { id: Date.now() + 50, name: 'Mango Sticky Rice (Khao Niao Mamuang)', description: 'Sweet sticky rice with fresh mango & coconut cream - THE dessert to try!', tried: false },
+                    { id: Date.now() + 51, name: 'Thai Roti', description: 'Crispy flatbread pancake with condensed milk, sugar or Nutella - often sold from street carts', tried: false },
+                    { id: Date.now() + 52, name: 'Coconut Ice Cream', description: 'Served in coconut shell with toppings like peanuts, corn & sticky rice', tried: false },
+                    { id: Date.now() + 53, name: 'Khanom Buang (Thai Crispy Pancake)', description: 'Crispy crepes filled with coconut cream & egg yolk threads', tried: false },
+                    { id: Date.now() + 54, name: 'Tub Tim Grob', description: 'Water chestnuts in coconut milk with crushed ice - refreshing dessert', tried: false },
+                    { id: Date.now() + 55, name: 'Banana Fritters (Kluay Tod)', description: 'Deep-fried banana in crispy batter - simple but delicious!', tried: false },
+                    { id: Date.now() + 56, name: 'Thai Custard (Sangkhaya)', description: 'Coconut custard, sometimes baked in pumpkin', tried: false },
+                    { id: Date.now() + 57, name: 'Bua Loi', description: 'Colorful rice balls in warm coconut milk', tried: false },
+                    { id: Date.now() + 58, name: 'Khanom Krok', description: 'Coconut rice pancakes - crispy outside, custardy inside', tried: false },
+                    { id: Date.now() + 59, name: 'Thai Shaved Ice (Nam Kang Sai)', description: 'Shaved ice with colorful syrups, coconut milk & toppings', tried: false },
+                    { id: Date.now() + 60, name: 'Luk Chup', description: 'Mung bean paste shaped like fruits & coated in jelly - look like tiny fruits!', tried: false },
+                    { id: Date.now() + 61, name: 'Sticky Rice with Durian', description: 'Like mango sticky rice but with durian - for the adventurous!', tried: false }
                 ]
             }
         ];
