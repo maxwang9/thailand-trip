@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thailand Trip 2026 - May 1-10</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1 id="tripTitle" contenteditable="false">🌴 Thailand Adventure 2026 🐘</h1>
+                <p class="trip-dates">
+                    <span id="tripDates" contenteditable="false">May 7-17, 2026</span>
+                </p>
+                <p class="trip-details">
+                    <em>Bangkok • Phi Phi Islands</em>
+                </p>
+                <p class="trip-details trip-names">
+                    <em>Max, Emily, Brianna & Papa</em>
+                </p>
+            </div>
+            <div class="header-controls">
+                <div class="participant-counter">
+                    <label for="participantCount">Number of Travelers:</label>
+                    <select id="participantCount">
+                        <option value="3">3 People</option>
+                        <option value="4" selected>4 People</option>
+                    </select>
+                </div>
+                <button class="btn btn-edit-mode" id="editModeBtn" onclick="toggleEditMode()">
+                    <i class="fas fa-lock"></i> Unlock to Edit
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="overview">
+                <i class="fas fa-info-circle"></i> Overview
+            </button>
+            <button class="tab-btn" data-tab="itinerary">
+                <i class="fas fa-map-marked-alt"></i> Itinerary
+            </button>
+            <button class="tab-btn" data-tab="food">
+                <i class="fas fa-utensils"></i> Must-Try Food
+            </button>
+            <button class="tab-btn" data-tab="phrases">
+                <i class="fas fa-language"></i> Thai Phrases
+            </button>
+            <button class="tab-btn" data-tab="packing">
+                <i class="fas fa-suitcase"></i> Packing List
+            </button>
+            <button class="tab-btn" data-tab="todo">
+                <i class="fas fa-tasks"></i> To-Do List
+            </button>
+            <button class="tab-btn" data-tab="costs">
+                <i class="fas fa-dollar-sign"></i> Cost Breakdown
+            </button>
+        </nav>
+
+        <!-- Overview Tab -->
+        <div class="tab-content active" id="overview">
+            <div class="overview-content">
+                <h2>Thailand Adventure 2026</h2>
+                <div class="overview-intro" contenteditable="false" id="overviewIntro">
+                    <p>Hey everyone! So this happened kind of fast, but I'm really excited we're all doing this together - <strong>Max, Emily, Brianna, and Papa</strong>, 10 days in Thailand starting May 1st!</p>
+                    <p>I know it's short notice and probably crazy timing, but honestly, when is it ever the "perfect" time to travel? Thanks for being flexible and jumping on this with me. It's going to be an adventure!</p>
+                </div>
+
+                <h3 contenteditable="false" id="overviewDestinationsHeading">Where We're Going</h3>
+                
+                <div class="destination-card">
+                    <h4>Bangkok • Days 1-4</h4>
+                    <div contenteditable="false" id="overviewBangkok">
+                        <p>We're starting in Bangkok, which is basically sensory overload in the best way possible. The city's this crazy mix of ancient golden temples sitting right next to modern shopping malls. Street food on every corner (we're definitely hitting up Chinatown at night).</p>
+                        
+                        <p><strong>What we should definitely do:</strong></p>
+                        <ul>
+                            <li><strong>Grand Palace</strong> - Touristy but worth it, ridiculously ornate</li>
+                            <li><strong>Wat Pho</strong> - That massive reclining Buddha (seriously HUGE)</li>
+                            <li><strong>Wat Arun</strong> - Looks amazing at sunset if we can time it right</li>
+                            <li><strong>Chatuchak Weekend Market</strong> - Insane if we're there on a weekend, you can find literally anything</li>
+                            <li><strong>Chao Phraya River</strong> - Hop on boats to get around and see the city from the water</li>
+                            <li><strong>Khao San Road</strong> - Famous backpacker street, kind of a scene but fun to check out</li>
+                            <li><strong>Chinatown (Yaowarat)</strong> - MUST explore for street food, that's where the real Bangkok food is</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="destination-card" style="margin-top: 25px;">
+                    <h4>Phi Phi Islands • Days 5-9</h4>
+                    <div contenteditable="false" id="overviewPhiPhi">
+                        <p>Then we're heading south to Phi Phi Islands. Complete opposite of Bangkok - this is the beach paradise part of the trip. Clear blue water, limestone cliffs, the whole deal. Yeah, it's touristy (thanks, Leonardo DiCaprio and "The Beach"), but there's a reason everyone goes there.</p>
+                        
+                        <p><strong>What we're doing:</strong></p>
+                        <ul>
+                            <li><strong>Maya Bay</strong> - Famous beach from the movie. They limit visitors now so it's better than it used to be</li>
+                            <li><strong>Viewpoint Hike</strong> - Do this early morning, it's a climb but the photos are insane</li>
+                            <li><strong>Snorkeling</strong> - Water's super clear, tons of fish</li>
+                            <li><strong>Long Beach</strong> - Best spot for watching sunset without huge crowds</li>
+                            <li><strong>Bamboo Island</strong> - Quick boat ride, pristine white sand, perfect for a day trip</li>
+                            <li><strong>Beach Parties</strong> - Fire shows and stuff at night. We'll see how we feel energy-wise!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 contenteditable="false" id="overviewCultureHeading">Important Stuff to Know</h3>
+                <div class="overview-section" contenteditable="false" id="overviewCulture">
+                    <p><strong>The Wai:</strong> That prayer hands greeting thing. When someone does it to you, do it back. It's polite.</p>
+                    
+                    <p><strong>Temple etiquette:</strong> Cover your shoulders and knees. Take your shoes off before going in. No pointing your feet at Buddha statues (feet are considered dirty). Also, don't take photos with Buddha statues in disrespectful poses - people actually get arrested for that.</p>
+                    
+                    <p><strong>The Royal Family:</strong> Thais take this seriously. Don't joke about the King or royal family, ever. They have laws about it.</p>
+                    
+                    <p><strong>Random stuff:</strong> Head is sacred, feet are not. So don't touch people's heads or point your feet at anyone. And smile! Thailand's called the "Land of Smiles" for a reason - being friendly gets you far.</p>
+                </div>
+
+                <h3 contenteditable="false" id="overviewWeatherHeading">Weather Heads Up</h3>
+                <div class="overview-section" contenteditable="false" id="overviewWeather">
+                    <p>May is HOT. Like, really hot. 85-95°F but feels hotter because of humidity. It's technically the start of monsoon season, so we'll probably get some afternoon rain showers. Pack light, breathable clothes.</p>
+                    
+                    <p><strong>Bring:</strong> Sunscreen (SPF 50 minimum), sunglasses, a light rain jacket, comfortable walking shoes. Do activities in the morning before it gets brutal. Drink way more water than you think you need.</p>
+                </div>
+
+                <h3 contenteditable="false" id="overviewTipsHeading">Quick Tips</h3>
+                <div class="tips-section" contenteditable="false" id="overviewTips">
+                    <p><strong>Money:</strong> Thai Baht (฿). ATMs everywhere with small fees. Bring cash for street food and small vendors. Bargain at markets - it's expected!</p>
+                    
+                    <p><strong>Getting around:</strong> Use the Grab app (like Uber). Tuk-tuks are fun but agree on price first. BTS Skytrain in Bangkok is cheap and easy. Boats on the river are a nice way to travel.</p>
+                    
+                    <p><strong>Staying connected:</strong> Get a SIM card at the airport (~$10 for unlimited data). Most places have WiFi. Download offline Google Maps before we go.</p>
+                    
+                    <p><strong>Food & water:</strong> Street food is generally safe - look for busy stalls. Only drink bottled water. Avoid ice unless we're at nice restaurants. Bring Pepto/Imodium just in case.</p>
+                    
+                    <p><strong>Safety:</strong> Bangkok is really safe. Watch out for tourist scams (random guys offering to show you around, tuk-tuk drivers taking you to "their friend's shop", etc.). Use common sense. Bring mosquito spray.</p>
+                </div>
+
+                <div class="overview-footer">
+                    <p contenteditable="false" id="overviewClosing">Alright, that's the overview! I know there's a lot to figure out still, but we'll sort it out as we go. Part of the fun is not having every single thing planned. Can't wait to explore Thailand with you all!</p>
+                    <p contenteditable="false" id="overviewSignature"><strong>- Max ✈️</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Itinerary Tab -->
+        <div class="tab-content" id="itinerary">
+            <!-- Daily Activities -->
+            <div class="section-header">
+                <h2>Daily Itinerary</h2>
+                <button class="btn btn-primary" onclick="addItineraryDay()">
+                    <i class="fas fa-plus"></i> Add Day
+                </button>
+            </div>
+            <div class="card">
+                <div id="dailyActivitiesList"></div>
+            </div>
+
+            <!-- Flights & Hotels Combined -->
+            <div class="section-header" style="margin-top: 30px;">
+                <h2><i class="fas fa-plane"></i> Flights & Hotels</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="addFlight()">
+                        <i class="fas fa-plane"></i> Add Flight
+                    </button>
+                    <button class="btn btn-secondary" onclick="addHotel()">
+                        <i class="fas fa-hotel"></i> Add Hotel
+                    </button>
+                </div>
+            </div>
+            <div class="card">
+                <div id="travelList"></div>
+            </div>
+        </div>
+
+        <!-- Must-Try Food & Drinks Tab -->
+        <div class="tab-content" id="food">
+            <div class="section-header">
+                <h2>Must-Try Food & Drinks in Thailand</h2>
+                <button class="btn btn-primary" onclick="addFoodCategory()">
+                    <i class="fas fa-plus"></i> Add Category
+                </button>
+            </div>
+            <div id="foodList"></div>
+        </div>
+
+        <!-- Thai Phrases Tab -->
+        <div class="tab-content" id="phrases">
+            <div class="section-header">
+                <h2>Essential Thai Phrases</h2>
+            </div>
+            
+            <div class="phrases-intro">
+                <p>Thai people really appreciate when foreigners try to speak their language! Even just a few words will get you big smiles. Here's what you need to know:</p>
+                <p class="note"><strong>Note:</strong> Men say "krap" (sounds like "krup") and women say "ka" at the end of sentences for politeness.</p>
+            </div>
+
+            <div class="phrases-grid">
+                <div class="phrase-category">
+                    <h3>👋 Greetings & Basics</h3>
+                    <div class="phrase-list">
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สวัสดี (Sawadee)</div>
+                            <div class="phrase-english">Hello / Goodbye</div>
+                            <div class="phrase-note">Add krap/ka at the end. Works for any time of day!</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ขอบคุณ (Kob khun)</div>
+                            <div class="phrase-english">Thank you</div>
+                            <div class="phrase-note">Say this often - Thais love gratitude</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไม่เป็นไร (Mai pen rai)</div>
+                            <div class="phrase-english">No worries / It's okay / You're welcome</div>
+                            <div class="phrase-note">The Thai motto! Super useful</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ขอโทษ (Kor toht)</div>
+                            <div class="phrase-english">Excuse me / Sorry</div>
+                            <div class="phrase-note">Use to get someone's attention or apologize</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ชื่อของคุณคืออะไร (Cheu kong khun keu arai)</div>
+                            <div class="phrase-english">What's your name?</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ผมชื่อ... / ดิฉันชื่อ... (Pom cheu... / Di-chan cheu...)</div>
+                            <div class="phrase-english">My name is... (men say "pom", women say "di-chan")</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phrase-category">
+                    <h3>🍽️ Food & Restaurants</h3>
+                    <div class="phrase-list">
+                        <div class="phrase-item">
+                            <div class="phrase-thai">อร่อย (Aroi!)</div>
+                            <div class="phrase-english">Delicious!</div>
+                            <div class="phrase-note">Say this and watch the chef light up!</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">อร่อยมาก (Aroi mak!)</div>
+                            <div class="phrase-english">Super delicious!</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เท่าไหร่ (Tao rai?)</div>
+                            <div class="phrase-english">How much?</div>
+                            <div class="phrase-note">Essential for markets and street food</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">แพงไป (Phaeng pai)</div>
+                            <div class="phrase-english">Too expensive</div>
+                            <div class="phrase-note">For bargaining at markets</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไม่เผ็ด (Mai pet)</div>
+                            <div class="phrase-english">Not spicy / No chili</div>
+                            <div class="phrase-note">SUPER IMPORTANT unless you want to die</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เผ็ดนิดนึง (Pet nit nung)</div>
+                            <div class="phrase-english">A little spicy</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เผ็ดมาก (Pet mak)</div>
+                            <div class="phrase-english">Very spicy</div>
+                            <div class="phrase-note">Only say this if you have an iron stomach</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ผัก (Pak)</div>
+                            <div class="phrase-english">Vegetables / Vegetarian</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไม่มีเนื้อสัตว์ (Mai mee neuah sat)</div>
+                            <div class="phrase-english">No meat</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">น้ำเปล่า (Nam plao)</div>
+                            <div class="phrase-english">Plain water / Bottled water</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">น้ำแข็ง (Nam kang)</div>
+                            <div class="phrase-english">Ice</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เช็คบิล (Check bin)</div>
+                            <div class="phrase-english">Check please / Bill please</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phrase-category">
+                    <h3>🚕 Getting Around</h3>
+                    <div class="phrase-list">
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไปที่... (Pai tee...)</div>
+                            <div class="phrase-english">Go to...</div>
+                            <div class="phrase-note">Use with destination name</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ตรงไป (Trong pai)</div>
+                            <div class="phrase-english">Go straight</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เลี้ยวซ้าย (Liao sai)</div>
+                            <div class="phrase-english">Turn left</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เลี้ยวขวา (Liao kwa)</div>
+                            <div class="phrase-english">Turn right</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">หยุดที่นี่ (Yut tee nee)</div>
+                            <div class="phrase-english">Stop here</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไกลไหม (Glai mai?)</div>
+                            <div class="phrase-english">Is it far?</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ใกล้ (Glai)</div>
+                            <div class="phrase-english">Near / Close</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไกล (Glai)</div>
+                            <div class="phrase-english">Far</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phrase-category">
+                    <h3>🛍️ Shopping & Bargaining</h3>
+                    <div class="phrase-list">
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ลดราคาได้ไหม (Lot ra-ka dai mai?)</div>
+                            <div class="phrase-english">Can you lower the price?</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">มีไซส์อื่นไหม (Mee size eun mai?)</div>
+                            <div class="phrase-english">Do you have another size?</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">มีสีอื่นไหม (Mee see eun mai?)</div>
+                            <div class="phrase-english">Do you have another color?</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ของนี้ (Kong nee)</div>
+                            <div class="phrase-english">This one</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ของนั้น (Kong nan)</div>
+                            <div class="phrase-english">That one</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เท่านั้น (Tao nan)</div>
+                            <div class="phrase-english">Only that much / That's all</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phrase-category">
+                    <h3>❓ Questions & Answers</h3>
+                    <div class="phrase-list">
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ใช่ (Chai)</div>
+                            <div class="phrase-english">Yes</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไม่ใช่ (Mai chai)</div>
+                            <div class="phrase-english">No</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">มี (Mee)</div>
+                            <div class="phrase-english">Have / There is</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไม่มี (Mai mee)</div>
+                            <div class="phrase-english">Don't have / There isn't</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เข้าใจ (Kao jai)</div>
+                            <div class="phrase-english">Understand</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไม่เข้าใจ (Mai kao jai)</div>
+                            <div class="phrase-english">Don't understand</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">พูดช้าๆ (Poot cha cha)</div>
+                            <div class="phrase-english">Speak slowly</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ห้องน้ำอยู่ที่ไหน (Hong nam yoo tee nai?)</div>
+                            <div class="phrase-english">Where is the bathroom?</div>
+                            <div class="phrase-note">Always good to know!</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">...อยู่ที่ไหน (...yoo tee nai?)</div>
+                            <div class="phrase-english">Where is...?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phrase-category">
+                    <h3>💬 Useful Expressions</h3>
+                    <div class="phrase-list">
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ช่วยด้วย (Chuay duay!)</div>
+                            <div class="phrase-english">Help!</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สุดยอด (Soot yoht!)</div>
+                            <div class="phrase-english">Awesome! / Amazing!</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สวย (Suay)</div>
+                            <div class="phrase-english">Beautiful</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ร้อนมาก (Ron mak)</div>
+                            <div class="phrase-english">Very hot</div>
+                            <div class="phrase-note">You'll be saying this a lot!</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เย็น (Yen)</div>
+                            <div class="phrase-english">Cool / Cold</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เหนื่อย (Neuay)</div>
+                            <div class="phrase-english">Tired</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สนุก (Sanook)</div>
+                            <div class="phrase-english">Fun</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ชอบ (Chop)</div>
+                            <div class="phrase-english">Like</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ไม่ชอบ (Mai chop)</div>
+                            <div class="phrase-english">Don't like</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">รัก (Rak)</div>
+                            <div class="phrase-english">Love</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phrase-category">
+                    <h3>🔢 Numbers</h3>
+                    <div class="phrase-list">
+                        <div class="phrase-item">
+                            <div class="phrase-thai">หนึ่ง (Nung)</div>
+                            <div class="phrase-english">1</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สอง (Song)</div>
+                            <div class="phrase-english">2</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สาม (Sam)</div>
+                            <div class="phrase-english">3</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สี่ (See)</div>
+                            <div class="phrase-english">4</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ห้า (Ha)</div>
+                            <div class="phrase-english">5</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">หก (Hok)</div>
+                            <div class="phrase-english">6</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เจ็ด (Jet)</div>
+                            <div class="phrase-english">7</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">แปด (Paet)</div>
+                            <div class="phrase-english">8</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">เก้า (Gao)</div>
+                            <div class="phrase-english">9</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">สิบ (Sip)</div>
+                            <div class="phrase-english">10</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ยี่สิบ (Yee-sip)</div>
+                            <div class="phrase-english">20</div>
+                        </div>
+                        <div class="phrase-item">
+                            <div class="phrase-thai">ร้อย (Roi)</div>
+                            <div class="phrase-english">100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packing List Tab -->
+        <div class="tab-content" id="packing">
+            <div class="section-header">
+                <h2>Packing List</h2>
+                <button class="btn btn-primary" onclick="addPackingCategory()">
+                    <i class="fas fa-plus"></i> Add Category
+                </button>
+            </div>
+            <div id="packingList"></div>
+        </div>
+
+        <!-- To-Do List Tab -->
+        <div class="tab-content" id="todo">
+            <div class="section-header">
+                <h2>Pre-Trip To-Do List</h2>
+                <button class="btn btn-primary" onclick="addTodoItem()">
+                    <i class="fas fa-plus"></i> Add Task
+                </button>
+            </div>
+            <div id="todoList"></div>
+        </div>
+
+        <!-- Cost Breakdown Tab -->
+        <div class="tab-content" id="costs">
+            <div class="section-header">
+                <h2>Cost Breakdown</h2>
+                <button class="btn btn-primary" onclick="addCostItem()">
+                    <i class="fas fa-plus"></i> Add Expense
+                </button>
+            </div>
+            
+            <div class="cost-summary">
+                <div class="summary-card">
+                    <h4>Total Trip Cost</h4>
+                    <div class="amount" id="totalCost">$0.00</div>
+                </div>
+                <div class="summary-card">
+                    <h4>Cost Per Person</h4>
+                    <div class="amount" id="costPerPerson">$0.00</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-receipt"></i> Expenses</h3>
+                <div id="costsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
